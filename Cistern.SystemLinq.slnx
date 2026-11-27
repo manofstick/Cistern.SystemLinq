@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Generators.Tests/">
+    <Project Path="Generators.Tests/Cistern.SystemLinq.Generators.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Generators/" />
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="AGENTS.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="PLAN.md" />
+  </Folder>
+  <Project Path="Benchmark/Cistern.SystemLinq.Benchmarks.csproj" />
+  <Project Path="Cistern.SystemLinq.Tests/Cistern.SystemLinq.Tests.csproj" />
+  <Project Path="Generators/Cistern.SystemLinq.Generators.csproj" />
+  <Project Path="SystemLinq/Cistern.SystemLinq.csproj" />
+  <Project Path="Tests/Linqs.Tests.csproj" />
+</Solution>

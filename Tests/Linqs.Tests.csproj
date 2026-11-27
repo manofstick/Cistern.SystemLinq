@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- the imported files are kept as upstream wrote them: they carry nullable annotations without flow analysis, and
+         xUnit's style rules flag assertions upstream chose -->
+    <Nullable>annotations</Nullable>
+    <NoWarn>$(NoWarn);xUnit2013;xUnit2015;xUnit2017</NoWarn>
+  </PropertyGroup>
+
+  <!-- SystemLinq=true builds the suite against System.Linq, apart from the Cistern build's outputs. -->
+  <PropertyGroup Condition="'$(SystemLinq)' != 'true'">
+    <DefineConstants>$(DefineConstants);CISTERN_SYSTEMLINQ</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(SystemLinq)' == 'true'">
+    <IntermediateOutputPath>obj\System\$(Configuration)\</IntermediateOutputPath>
+    <OutputPath>bin\System\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(SystemLinq)' != 'true'">
+    <ProjectReference Include="..\SystemLinq\Cistern.SystemLinq.csproj" />
+  </ItemGroup>
+
+</Project>

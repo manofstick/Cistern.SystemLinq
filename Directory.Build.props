@@ -1,0 +1,9 @@
+﻿<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- the SDK's implicit usings include System.Linq, whose extension methods would be ambiguous with this library's -->
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
